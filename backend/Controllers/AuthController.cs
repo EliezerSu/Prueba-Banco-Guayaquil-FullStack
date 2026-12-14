@@ -9,8 +9,13 @@ namespace Inventory.Api.Controllers;
 public class AuthController : ControllerBase
 {
     private readonly IAuthService _auth;
+    private readonly ITokenService _tokens;
 
-    public AuthController(IAuthService auth) => _auth = auth;
+    public AuthController(IAuthService auth, ITokenService tokens)
+    {
+        _auth = auth;
+        _tokens = tokens;
+    }
 
     [HttpPost("login")]
     [ProducesResponseType(StatusCodes.Status200OK)]
@@ -22,6 +27,6 @@ public class AuthController : ControllerBase
         if (user is null)
             return Unauthorized(new { message = "Usuario o contraseña incorrectos" });
 
-        return Ok(new { message = "Login correcto" }); // luego devolverá el JWT
+        return Ok(new { token = _tokens.Create(user) });
     }
 }
