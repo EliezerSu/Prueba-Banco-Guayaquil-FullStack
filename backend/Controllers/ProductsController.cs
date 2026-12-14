@@ -53,4 +53,35 @@ public class ProductsController : ControllerBase
         await _service.DeleteAsync(id);
         return NoContent();
     }
+
+    [HttpPost("{id:int}/batches")]
+    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<BatchResponse>> AddBatch(int id, BatchRequest request)
+    {
+        var batch = await _service.AddBatchAsync(id, request);
+        return CreatedAtAction(nameof(GetById), new { id }, batch);
+    }
+
+    [HttpPut("{id:int}/batches/{batchId:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> UpdateBatch(int id, int batchId, BatchRequest request)
+    {
+        await _service.UpdateBatchAsync(id, batchId, request);
+        return NoContent();
+    }
+
+    [HttpDelete("{id:int}/batches/{batchId:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeleteBatch(int id, int batchId)
+    {
+        await _service.DeleteBatchAsync(id, batchId);
+        return NoContent();
+    }
 }
