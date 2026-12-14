@@ -65,6 +65,12 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
+builder.Services.AddCors(options =>
+    options.AddPolicy("Front", policy => policy
+        .WithOrigins(builder.Configuration["Cors:Origin"]!)
+        .AllowAnyHeader()
+        .AllowAnyMethod()));
+
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
@@ -88,6 +94,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors("Front");
 
 app.UseAuthentication();
 
