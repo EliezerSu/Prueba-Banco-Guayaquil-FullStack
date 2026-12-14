@@ -17,6 +17,7 @@ public class AuthController : ControllerBase
         _tokens = tokens;
     }
 
+    /// <summary>Valida las credenciales y devuelve un token JWT.</summary>
     [HttpPost("login")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

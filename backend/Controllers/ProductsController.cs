@@ -15,17 +15,20 @@ public class ProductsController : ControllerBase
 
     public ProductsController(IProductService service) => _service = service;
 
+    /// <summary>Lista los productos con sus lotes, por páginas.</summary>
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<ActionResult<List<ProductResponse>>> GetAll(int page = 1, int pageSize = 10) =>
         Ok(await _service.GetAllAsync(page, pageSize));
 
+    /// <summary>Obtiene un producto por su id.</summary>
     [HttpGet("{id:int}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ProductResponse>> GetById(int id) =>
         Ok(await _service.GetByIdAsync(id));
 
+    /// <summary>Crea un producto.</summary>
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -35,6 +38,7 @@ public class ProductsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = product.Id }, product);
     }
 
+    /// <summary>Actualiza un producto.</summary>
     [HttpPut("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -45,6 +49,7 @@ public class ProductsController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>Elimina un producto y sus lotes.</summary>
     [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -54,6 +59,7 @@ public class ProductsController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>Agrega un lote a un producto.</summary>
     [HttpPost("{id:int}/batches")]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -65,6 +71,7 @@ public class ProductsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id }, batch);
     }
 
+    /// <summary>Actualiza un lote.</summary>
     [HttpPut("{id:int}/batches/{batchId:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -76,6 +83,7 @@ public class ProductsController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>Elimina un lote.</summary>
     [HttpDelete("{id:int}/batches/{batchId:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
