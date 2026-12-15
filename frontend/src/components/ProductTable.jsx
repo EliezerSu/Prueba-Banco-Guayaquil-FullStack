@@ -1,0 +1,27 @@
+export default function ProductTable({ products, onEdit, onDelete }) {
+  if (products.length === 0) return <p>No hay productos.</p>;
+
+  return (
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {products.map((product) => (
+          <tr key={product.id}>
+            <td>{product.name}</td>
+            <td>{product.description}</td>
+            <td>
+              <button onClick={() => onEdit(product)}>Editar</button>
+              <button onClick={() => onDelete(product)}>Eliminar</button>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
