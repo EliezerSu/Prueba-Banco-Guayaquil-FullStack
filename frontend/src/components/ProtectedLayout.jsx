@@ -16,8 +16,7 @@ export default function ProtectedLayout() {
   return (
     <>
       <nav>
-        <Link to="/products">Listado</Link>
-        <Link to="/manage">Gestionar</Link>
+        <Link to="/products">Productos</Link>
         <button onClick={logout}>Cerrar sesión</button>
       </nav>
       <Outlet />

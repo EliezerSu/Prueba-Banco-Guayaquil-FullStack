@@ -12,6 +12,7 @@ export default function ProductTable({
         <tr>
           <th>Nombre</th>
           <th>Descripción</th>
+          <th>Stock</th>
           <th>Acciones</th>
         </tr>
       </thead>
@@ -20,6 +21,9 @@ export default function ProductTable({
           <tr key={product.id}>
             <td>{product.name}</td>
             <td>{product.description}</td>
+            <td>
+              {product.batches.reduce((total, b) => total + b.quantity, 0)}
+            </td>
             <td>
               <button onClick={() => onEdit(product)}>Editar</button>
               <button onClick={() => onBatches(product)}>Lotes</button>

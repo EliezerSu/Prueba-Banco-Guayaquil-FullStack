@@ -3,7 +3,7 @@ import { api } from "../api/client.js";
 
 const EMPTY = { lotNumber: "", entryDate: "", price: "", quantity: "" };
 
-export default function BatchManager({ productId, onClose }) {
+export default function BatchManager({ productId }) {
   const [product, setProduct] = useState(null);
   const [form, setForm] = useState(EMPTY);
   const [editingId, setEditingId] = useState(null);
@@ -75,7 +75,6 @@ export default function BatchManager({ productId, onClose }) {
   return (
     <section>
       <h2>Lotes de {product.name}</h2>
-      <button onClick={onClose}>Cerrar</button>
 
       <form onSubmit={handleSubmit}>
         <label>
