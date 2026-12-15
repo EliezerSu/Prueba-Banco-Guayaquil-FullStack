@@ -1,4 +1,9 @@
-export default function ProductTable({ products, onEdit, onDelete }) {
+export default function ProductTable({
+  products,
+  onEdit,
+  onDelete,
+  onBatches,
+}) {
   if (products.length === 0) return <p>No hay productos.</p>;
 
   return (
@@ -17,6 +22,7 @@ export default function ProductTable({ products, onEdit, onDelete }) {
             <td>{product.description}</td>
             <td>
               <button onClick={() => onEdit(product)}>Editar</button>
+              <button onClick={() => onBatches(product)}>Lotes</button>
               <button onClick={() => onDelete(product)}>Eliminar</button>
             </td>
           </tr>

@@ -1,3 +1,4 @@
+import BatchManager from "../components/BatchManager.jsx";
 import ProductForm from "../components/ProductForm.jsx";
 import ProductTable from "../components/ProductTable.jsx";
 import { useEffect, useState } from "react";
@@ -7,6 +8,7 @@ const EMPTY = { name: "", description: "" };
 const PAGE_SIZE = 10;
 
 export default function ManagePage() {
+  const [selectedId, setSelectedId] = useState(null); // producto cuyos lotes se ven
   const [products, setProducts] = useState([]);
   const [page, setPage] = useState(1);
   const [form, setForm] = useState(EMPTY);
@@ -70,6 +72,8 @@ export default function ManagePage() {
   function remove(product) {
     if (!window.confirm(`¿Eliminar "${product.name}" y todos sus lotes?`))
       return;
+    // Si se ven los lotes del producto que se borra, cierra ese panel
+    if (selectedId === product.id) setSelectedId(null);
     run(
       () => api(`/api/products/${product.id}`, { method: "DELETE" }),
       "Producto eliminado",
@@ -91,7 +95,12 @@ export default function ManagePage() {
       {message && <p role="status">{message}</p>}
       {error && <p role="alert">{error}</p>}
 
-      <ProductTable products={products} onEdit={edit} onDelete={remove} />
+      <ProductTable
+        products={products}
+        onEdit={edit}
+        onDelete={remove}
+        onBatches={(product) => setSelectedId(product.id)}
+      />
 
       <button disabled={page === 1} onClick={() => setPage(page - 1)}>
         Anterior
@@ -103,6 +112,13 @@ export default function ManagePage() {
       >
         Siguiente
       </button>
+      {selectedId && (
+        <BatchManager
+          key={selectedId}
+          productId={selectedId}
+          onClose={() => setSelectedId(null)}
+        />
+      )}
     </main>
   );
 }
