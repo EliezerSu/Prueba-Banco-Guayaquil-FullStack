@@ -1,0 +1,73 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid #ccc;
+}
+
+main,
+#root > form {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+form label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 8px;
+}
+
+button {
+  padding: 8px 12px;
+  margin: 2px;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+[role="alert"] {
+  color: #b00020;
+}
+
+[role="status"] {
+  color: #1b5e20;
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  form button {
+    width: 100%;
+  }
+}
