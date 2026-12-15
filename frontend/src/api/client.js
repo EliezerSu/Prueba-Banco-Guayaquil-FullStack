@@ -1,3 +1,5 @@
+import { logError } from '../utils/logger.js'
+
 const API_URL = 'http://localhost:5254'
 
 export async function api(path, options = {}) {
@@ -13,7 +15,7 @@ export async function api(path, options = {}) {
       },
     })
   } catch (error) {
-    console.error('Error de conexión', path, error)
+    logError(`Error de conexión en ${path}`, error)
     throw new Error('No se pudo conectar con el servidor')
   }
 
@@ -27,7 +29,7 @@ export async function api(path, options = {}) {
     const body = await response.json().catch(() => null)
     const message = body?.message
       ?? (response.status === 400 ? 'Revisa los datos ingresados' : 'Ocurrió un error')
-    console.error('Error de la API', response.status, path, message)
+    logError(`Error ${response.status} en ${path}`, message)
     throw new Error(message)
   }
 
